@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 330" width="820" height="330" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+  <rect width="820" height="330" fill="#ffffff" stroke="#dfe4ec" stroke-width="1"/>
+  <!-- Subtle header strip -->
+  <rect x="0" y="0" width="820" height="34" fill="#f6f7f9" stroke="#dfe4ec" stroke-width="1"/>
+  <text x="20" y="21" font-size="11.5" font-weight="600" fill="#0f172a" letter-spacing="0.05em">CANDLE-REJECTION IMBALANCE — ANATOMY OF A DAILY CANDLESTICK</text>
+
+  <!-- Subtle horizontal price guide lines -->
+  <line x1="80" y1="68" x2="410" y2="68" stroke="#eef1f5" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="80" y1="138" x2="410" y2="138" stroke="#eef1f5" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="80" y1="196" x2="410" y2="196" stroke="#eef1f5" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="80" y1="286" x2="410" y2="286" stroke="#eef1f5" stroke-width="1" stroke-dasharray="3 3"/>
+
+  <!-- Left panel: Bullish lower-wick absorption candle -->
+  <text x="152" y="54" text-anchor="middle" font-size="11" font-weight="600" fill="#15803d">DEMAND ABSORPTION (+)</text>
+
+  <!-- Total range bracket -->
+  <line x1="68" y1="68" x2="68" y2="286" stroke="#1e40af" stroke-width="1.3"/>
+  <line x1="61" y1="68" x2="75" y2="68" stroke="#1e40af" stroke-width="1.3"/>
+  <line x1="61" y1="286" x2="75" y2="286" stroke="#1e40af" stroke-width="1.3"/>
+  <text x="54" y="175" text-anchor="end" font-size="10.5" font-weight="600" fill="#1e40af">Range</text>
+  <text x="54" y="189" text-anchor="end" font-size="9.5" fill="#64748b">H - L</text>
+
+  <!-- Candle 1 (Bullish hammer-like) -->
+  <line x1="152" y1="68" x2="152" y2="286" stroke="#334155" stroke-width="2.2"/>
+  <rect x="122" y="138" width="60" height="58" fill="#16a34a" stroke="#15803d" stroke-width="1.5"/>
+
+  <!-- Price markers on Candle 1 -->
+  <circle cx="152" cy="68" r="2.8" fill="#0f172a"/>
+  <text x="108" y="72" text-anchor="end" font-size="10" font-weight="600" fill="#334155">High (H)</text>
+  <text x="108" y="142" text-anchor="end" font-size="10" fill="#475569">Close (C)</text>
+  <text x="108" y="200" text-anchor="end" font-size="10" fill="#475569">Open (O)</text>
+  <circle cx="152" cy="286" r="2.8" fill="#0f172a"/>
+  <text x="108" y="290" text-anchor="end" font-size="10" font-weight="600" fill="#334155">Low (L)</text>
+
+  <!-- Callouts for Candle 1 -->
+  <line x1="164" y1="103" x2="215" y2="103" stroke="#b91c1c" stroke-width="1.4"/>
+  <polygon points="164,103 171,99.5 171,106.5" fill="#b91c1c"/>
+  <text x="223" y="100" font-size="10.5" font-weight="600" fill="#b91c1c">Upper Wick (Supply Rejection)</text>
+  <text x="223" y="114" font-size="9.5" fill="#475569">w_upper = H - max(O, C)</text>
+
+  <line x1="190" y1="167" x2="215" y2="167" stroke="#64748b" stroke-width="1.2"/>
+  <text x="223" y="164" font-size="10.5" font-weight="600" fill="#334155">Real Body</text>
+  <text x="223" y="178" font-size="9.5" fill="#64748b">Open to Close (|C - O|)</text>
+
+  <line x1="164" y1="242" x2="215" y2="242" stroke="#15803d" stroke-width="1.4"/>
+  <polygon points="164,242 171,238.5 171,245.5" fill="#15803d"/>
+  <text x="223" y="239" font-size="10.5" font-weight="600" fill="#15803d">Lower Wick (Demand Absorption)</text>
+  <text x="223" y="253" font-size="9.5" fill="#475569">w_lower = min(O, C) - L</text>
+
+  <!-- Vertical separator -->
+  <line x1="428" y1="50" x2="428" y2="306" stroke="#dfe4ec" stroke-width="1"/>
+
+  <!-- Right panel: Factor scale & comparison -->
+  <text x="624" y="54" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">DAILY REJECTION SCORE SPECTRUM</text>
+
+  <!-- Three miniature archetype candles -->
+  <!-- Shooting Star (-1) -->
+  <line x1="498" y1="78" x2="498" y2="196" stroke="#334155" stroke-width="1.8"/>
+  <rect x="480" y="168" width="36" height="28" fill="#dc2626" stroke="#b91c1c" stroke-width="1.2"/>
+  <text x="498" y="216" text-anchor="middle" font-size="10" font-weight="600" fill="#b91c1c">Shooting Star</text>
+  <text x="498" y="230" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">Score -> -1.0</text>
+  <text x="498" y="244" text-anchor="middle" font-size="9" fill="#64748b">Sellers reject highs</text>
+
+  <!-- Symmetric / Doji (0) -->
+  <line x1="624" y1="92" x2="624" y2="182" stroke="#334155" stroke-width="1.8"/>
+  <rect x="606" y="132" width="36" height="10" fill="#64748b" stroke="#475569" stroke-width="1.2"/>
+  <text x="624" y="216" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">Symmetric / Flat</text>
+  <text x="624" y="230" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">Score = 0.0</text>
+  <text x="624" y="244" text-anchor="middle" font-size="9" fill="#64748b">Balanced wicks</text>
+
+  <!-- Hammer (+1) -->
+  <line x1="750" y1="78" x2="750" y2="196" stroke="#334155" stroke-width="1.8"/>
+  <rect x="732" y="78" width="36" height="28" fill="#16a34a" stroke="#15803d" stroke-width="1.2"/>
+  <text x="750" y="216" text-anchor="middle" font-size="10" font-weight="600" fill="#15803d">Hammer</text>
+  <text x="750" y="230" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">Score -> +1.0</text>
+  <text x="750" y="244" text-anchor="middle" font-size="9" fill="#64748b">Buyers absorb dips</text>
+
+  <!-- Formula summary strip -->
+  <rect x="456" y="264" width="336" height="44" fill="#f6f7f9" stroke="#cbd5e1" stroke-width="1" rx="2"/>
+  <text x="624" y="282" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f172a">r_t = (w_lower - w_upper) / (H - L)     (0 if H - L &lt;= 1e-8)</text>
+  <text x="624" y="298" text-anchor="middle" font-size="10" fill="#1e40af" font-weight="600">f_rejection,t = EMA_5(r_t)  in  [-1, +1]    |    Weight: 0.15</text>
+</svg>
