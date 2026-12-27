@@ -70,7 +70,9 @@ flowchart TD
 
 At the close of trading day $t$, let $O_t, H_t, L_t, C_t, V_t$ denote the split/bonus-adjusted open, high, low, close, and traded volume, and let $\mathrm{EMA}_n(X)_t$ denote the exponential moving average with smoothing span $n$ (`adjust=False`, `min_periods=n`). Let $\mathrm{ATR}_{14,t}$ denote Wilder's 14-day Average True Range:
 
-$$\mathrm{TR}_t = \max\!\left(H_t - L_t,\; \left|H_t - C_{t-1}\right|,\; \left|L_t - C_{t-1}\right|\right), \qquad \mathrm{ATR}_{14,t} = \mathrm{EMA}_{\alpha=1/14}(\mathrm{TR})_t$$
+```math
+\mathrm{TR}_t = \max\left(H_t - L_t,\; \left|H_t - C_{t-1}\right|,\; \left|L_t - C_{t-1}\right|\right), \qquad \mathrm{ATR}_{14,t} = \mathrm{EMA}_{\alpha=1/14}(\mathrm{TR})_t
+```
 
 All five factors are mapped onto the normalized interval $[-1, +1]$, where positive values indicate favorable conditions for a long equity position and negative values indicate adverse conditions.
 
@@ -86,12 +88,14 @@ All five factors are mapped onto the normalized interval $[-1, +1]$, where posit
 
 Measures multi-horizon directional structure across approximately 1, 2.5, and 5 trading months.
 
-$$\begin{aligned}
+```math
+\begin{aligned}
 r_{\text{fast},t} &= \frac{\mathrm{EMA}_{20}(C)_t - \mathrm{EMA}_{50}(C)_t}{\mathrm{EMA}_{50}(C)_t}, \\[4pt]
 r_{\text{slow},t} &= \frac{\mathrm{EMA}_{50}(C)_t - \mathrm{EMA}_{100}(C)_t}{\mathrm{EMA}_{100}(C)_t}, \\[4pt]
 r_{\text{price},t} &= \frac{C_t - \mathrm{EMA}_{20}(C)_t}{\mathrm{EMA}_{20}(C)_t}, \\[4pt]
-f_{\text{trend},t} &= \tanh\!\left(\frac{0.4\,r_{\text{fast},t} + 0.4\,r_{\text{slow},t} + 0.2\,r_{\text{price},t}}{0.04}\right) \in (-1, 1)
-\end{aligned}$$
+f_{\text{trend},t} &= \tanh\left(\frac{0.4\,r_{\text{fast},t} + 0.4\,r_{\text{slow},t} + 0.2\,r_{\text{price},t}}{0.04}\right) \in (-1, 1)
+\end{aligned}
+```
 
 - **Rationale:** Aligning fast, medium, and slow moving averages favors established uptrends and penalizes bear phases.
 - **Normalization:** Hyperbolic tangent scaled by $0.04$ (a blended $4\%$ spread yields $\tanh(1) \approx 0.76$).
@@ -101,10 +105,12 @@ f_{\text{trend},t} &= \tanh\!\left(\frac{0.4\,r_{\text{fast},t} + 0.4\,r_{\text{
 
 Measures blended short- and medium-term rate of change adjusted by recent volatility so high- and low-beta stocks compare on a common dimensionless scale.
 
-$$\begin{aligned}
+```math
+\begin{aligned}
 \mathrm{ROC}_{n,t} &= \frac{C_t}{C_{t-n}} - 1, \\[4pt]
-f_{\text{mom},t} &= \tanh\!\left(\frac{0.4\,\mathrm{ROC}_{10,t} + 0.6\,\mathrm{ROC}_{20,t}}{1.5 \cdot \max\!\left(\frac{\mathrm{ATR}_{14,t}}{C_t},\; 10^{-4}\right) \cdot \sqrt{15}}\right) \in (-1, 1)
-\end{aligned}$$
+f_{\text{mom},t} &= \tanh\left(\frac{0.4\,\mathrm{ROC}_{10,t} + 0.6\,\mathrm{ROC}_{20,t}}{1.5 \cdot \max\left(\frac{\mathrm{ATR}_{14,t}}{C_t},\; 10^{-4}\right) \cdot \sqrt{15}}\right) \in (-1, 1)
+\end{aligned}
+```
 
 - **Rationale:** Volatility-scaled momentum captures persistent directional thrust while discounting noisy spikes.
 - **Normalization:** Noise-normalized ratio passed through $\tanh(\cdot / 1.5)$.
@@ -114,12 +120,14 @@ f_{\text{mom},t} &= \tanh\!\left(\frac{0.4\,\mathrm{ROC}_{10,t} + 0.6\,\mathrm{R
 
 Classifies current realized volatility relative to its trailing 6-month (120-session) empirical distribution.
 
-$$\begin{aligned}
-\ell_t &= \ln\!\left(\frac{C_t}{C_{t-1}}\right), \\[4pt]
+```math
+\begin{aligned}
+\ell_t &= \ln\left(\frac{C_t}{C_{t-1}}\right), \\[4pt]
 \sigma_{20,t} &= \sqrt{252} \cdot \mathrm{std}_{20}(\ell)_t, \\[4pt]
-\mathrm{rank}_{120,t} &= \frac{1}{120}\sum_{i=0}^{119} \mathbf{1}\!\left\{\sigma_{20,t-i} \le \sigma_{20,t}\right\} \in [0, 1], \\[4pt]
+\mathrm{rank}_{120,t} &= \frac{1}{120}\sum_{i=0}^{119} \mathbf{1}\left\{\sigma_{20,t-i} \le \sigma_{20,t}\right\} \in [0, 1], \\[4pt]
 f_{\text{vol},t} &= 1 - 2 \cdot \mathrm{rank}_{120,t} \in [-1, 1]
-\end{aligned}$$
+\end{aligned}
+```
 
 - **Rationale:** Long-only equities generally experience steadier drift in calm regimes and sharper drawdowns during expanding volatility spikes.
 - **Normalization:** Linear inversion of the trailing percentile rank maps the lowest volatility to $+1$, median to $0$, and highest spike to $-1$.
@@ -129,14 +137,16 @@ f_{\text{vol},t} &= 1 - 2 \cdot \mathrm{rank}_{120,t} \in [-1, 1]
 
 Computes the 10-day Chaikin Money Flow (CMF), weighting daily trading volume by where price closes within its intraday range.
 
-$$\begin{aligned}
+```math
+\begin{aligned}
 \mathrm{CLV}_t &=
 \begin{cases}
 \dfrac{(C_t - L_t) - (H_t - C_t)}{H_t - L_t}, & \text{if } H_t - L_t > 10^{-8} \\[8pt]
 0, & \text{otherwise}
 \end{cases} \\[8pt]
 f_{\text{volp},t} &= \frac{\sum_{i=0}^{9} \mathrm{CLV}_{t-i} \cdot V_{t-i}}{\sum_{i=0}^{9} V_{t-i}} \in [-1, 1]
-\end{aligned}$$
+\end{aligned}
+```
 
 - **Rationale:** High volume closing near session highs suggests accumulation; high volume closing near lows suggests distribution.
 - **Normalization:** Naturally bounded in $[-1, +1]$ whenever cumulative volume is positive.
@@ -160,7 +170,8 @@ Standard OHLC indicators collapse each candlestick into its closing price or tot
 
 ![Candle-Rejection Imbalance — Anatomy of a Daily Candlestick](assets/charts/candle-anatomy.svg)
 
-$$\begin{aligned}
+```math
+\begin{aligned}
 w_{\text{lower},t} &= \min(O_t, C_t) - L_t, \\[4pt]
 w_{\text{upper},t} &= H_t - \max(O_t, C_t), \\[4pt]
 r_t &=
@@ -169,7 +180,8 @@ r_t &=
 0, & \text{otherwise}
 \end{cases} \\[8pt]
 f_{\text{rej},t} &= \mathrm{EMA}_5(r)_t \in [-1, 1]
-\end{aligned}$$
+\end{aligned}
+```
 
 - **Boundary behavior:** A pure hammer ($w_{\text{upper}} = 0,\; w_{\text{lower}} = H - L$) scores $+1.0$. A pure shooting star scores $-1.0$. Symmetric doji, marubozu, or zero-range candles score $0.0$.
 - **Smoothing:** A 5-day EMA reduces single-session noise while retaining multi-day absorption or distribution signals.
@@ -181,16 +193,20 @@ f_{\text{rej},t} &= \mathrm{EMA}_5(r)_t \in [-1, 1]
 
 The composite score $S_t$ is the weighted linear combination of the five normalized factor scores:
 
-$$S_t = \sum_{k \in \mathcal{F}} w_k \, f_{k,t}, \qquad \sum_{k \in \mathcal{F}} w_k = 1.00, \qquad S_t \in [-1, +1]$$
+```math
+S_t = \sum_{k \in \mathcal{F}} w_k \, f_{k,t}, \qquad \sum_{k \in \mathcal{F}} w_k = 1.00, \qquad S_t \in [-1, +1]
+```
 
 where $\mathcal{F} = \{\text{trend}, \text{momentum}, \text{volatility}, \text{volume}, \text{rejection}\}$. Asymmetric hysteresis thresholds require stronger conviction to enter than to exit, limiting turnover near zero:
 
-$$D_t =
+```math
+D_t =
 \begin{cases}
 \mathrm{BUY}, & \text{if } S_t \ge +0.25 \\[4pt]
 \mathrm{SELL}, & \text{if } S_t \le -0.15 \\[4pt]
 \mathrm{STAY\ OUT}, & \text{if } -0.15 < S_t < +0.25
-\end{cases}$$
+\end{cases}
+```
 
 If any active factor ($w_k > 0$) is `NaN` during indicator warm-up, the engine strictly emits `STAY OUT`. Every decision row records all five factor scores, their weighted contributions $w_k f_{k,t}$, the composite score, execution status, and a human-readable explanation listing the leading positive drivers and negative drags.
 
@@ -205,13 +221,15 @@ All limits are fixed in `trading_engine/config.py` before final-test evaluation:
 | Initial simulated capital | ₹1,00,000.00 | Long-only NSE equity delivery account |
 | Risk per trade | $1.0\%$ of equity | $R_t = 0.01 \cdot E_t$ |
 | Max exposure per position | $25.0\%$ of equity | Allows up to 4 concurrent names across 5 stocks |
-| Initial stop-loss distance | $\max(2.0 \cdot \mathrm{ATR}_{14},\; 0.03 \cdot P)$ | $P_{\text{stop}} = \max\!\left(P_{\text{open}} - d_{\text{stop}},\; 0.01\right)$ |
+| Initial stop-loss distance | $\max(2.0 \cdot \mathrm{ATR}_{14},\; 0.03 \cdot P)$ | $P_{\text{stop}} = \max(P_{\text{open}} - d_{\text{stop}},\; 0.01)$ |
 | Portfolio drawdown breaker | $12.0\%$ peak-to-trough | Halts new `BUY` entries when $(E_{\text{peak}} - E_t)/E_{\text{peak}} \ge 0.12$ |
 | Monthly profit target | $2.0\%$ / month | Benchmark target reported against every calendar month |
 
 Integer share quantity satisfies all three constraints simultaneously:
 
-$$Q = \min\!\left(\left\lfloor \frac{0.01 \cdot E_t}{d_{\text{stop}}} \right\rfloor,\;\; \left\lfloor \frac{0.25 \cdot E_t}{O_{t+1}} \right\rfloor,\;\; \left\lfloor \frac{C_{\text{avail}}}{c_{\text{buy}}(O_{t+1})} \right\rfloor\right)$$
+```math
+Q = \min\left(\left\lfloor \frac{0.01 \cdot E_t}{d_{\text{stop}}} \right\rfloor,\;\; \left\lfloor \frac{0.25 \cdot E_t}{O_{t+1}} \right\rfloor,\;\; \left\lfloor \frac{C_{\text{avail}}}{c_{\text{buy}}(O_{t+1})} \right\rfloor\right)
+```
 
 where $c_{\text{buy}}(O_{t+1})$ is the fee- and slippage-inclusive unit entry cost.
 
