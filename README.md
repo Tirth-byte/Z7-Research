@@ -42,17 +42,7 @@ The objective of Z-7 Research is to test whether a transparent, equal-discipline
 
 ## 4. System Architecture
 
-```mermaid
-flowchart TD
-    A["Official NSE Daily OHLCV CSVs<br/>(eq_security, EQ series, 2022–2026)"] --> B["Data Validation & Corporate-Action Adjustment<br/>(import_nse_data.py, 1:1 bonus adjustments)"]
-    B --> C["Five Causal Factor Calculations<br/>(trading_engine/factors.py, data <= close t)"]
-    C --> D["Normalization & Weighted Scoring<br/>(bounded in [-1, +1], weights sum to 1.00)"]
-    D --> E["Explainable Trading Decision<br/>(BUY / SELL / STAY OUT + audit reason)"]
-    E --> F["Risk Management<br/>(1% risk sizing, 25% cap, 12% DD breaker)"]
-    F --> G["Simulated Execution at Next Open (t+1)<br/>(gap-aware stops, NSE fees, 5 bps slippage)"]
-    G --> H["Backtesting & Analytics<br/>(equity, drawdown, benchmark, ablation)"]
-    H --> I["Research Terminal<br/>(server.py + web/ Light & Dark UI)"]
-```
+![Z-7 Research — End-to-End Causal Pipeline Architecture](assets/charts/system-architecture.svg)
 
 ### Close-to-Next-Open Execution & Look-Ahead Prevention
 
