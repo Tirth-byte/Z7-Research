@@ -1,0 +1,7 @@
+variant,dropped_factor,net_profit,return_pct,delta_return_pct,max_dd_pct,sharpe,win_rate_pct,trades
+Full (5 factors),none,-10015.46,-10.02,0.0,12.32,-1.87,16.67,18
+Without trend,trend,-4063.22,-4.06,5.96,12.44,-0.92,35.0,40
+Without momentum,momentum,-10556.96,-10.56,-0.54,12.27,-2.6,8.33,12
+Without volatility,volatility,-11558.54,-11.56,-1.54,13.02,-2.03,15.79,19
+Without volume,volume,-7490.37,-7.49,2.53,12.98,-0.92,28.21,39
+Without rejection,rejection,-10698.78,-10.7,-0.68,13.91,-1.7,26.32,19

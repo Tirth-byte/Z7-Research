@@ -1,0 +1,151 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 4 0 R /F2 5 0 R /F3 6 0 R >> >> /Contents 7 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+7 0 obj
+<< /Length 10599 >>
+stream
+BT /F2 12.20 Tf 0.06 g 40.00 803.89 Td (Z-7 Research  |  One-Page Design, Backtest Results, Limits & AI Log) Tj ET
+BT /F1 7.30 Tf 0.38 g 40.00 791.39 Td (Dumroo Hackathon 2026 \(Problem 1: Finance\)  |  Five-Factor NSE Trading Engine & Terminal  |  Historical Simulation Only) Tj ET
+0.12 G 1.20 w 40 785.89 m 555.28 785.89 l S
+BT /F2 7.90 Tf 0.10 g 40.00 769.89 Td (1. PRODUCT, OFFICIAL MARKET DATA & CHRONOLOGICAL SPLIT) Tj ET
+0.72 G 0.60 w 40 766.09 m 555.28 766.09 l S
+BT /F1 7.35 Tf 0.14 g 40.00 755.59 Td (Product Name: Z-7 Research \(the underlying methodology uses five normalized factors\). Capital: INR 1,00,000 simulated, long-only NSE) Tj ET
+BT /F1 7.35 Tf 0.14 g 40.00 746.29 Td (delivery. Universe: RELIANCE, TCS, HDFCBANK, INFY, ICICIBANK \(EQ series\). Zero paid APIs, subscriptions, or API keys required.) Tj ET
+BT /F1 7.35 Tf 0.14 g 40.00 736.99 Td (Primary Data: Official NSE India eq_security CSVs \(https://www.nseindia.com/report-detail/eq_security\), INR 0, downloaded 2026-12-27.) Tj ET
+BT /F1 7.35 Tf 0.14 g 40.00 727.69 Td (Coverage: 2022-01-03 to 2026-12-24 \(1,235 bars/symbol\). Verified 1:1 bonus adjustments: RELIANCE \(2024-10-28, 699 bars, OHLC/2, Vol*2\)) Tj ET
+BT /F1 7.35 Tf 0.14 g 40.00 718.39 Td (and HDFCBANK \(2025-08-26, 905 bars, OHLC/2, Vol*2\). Remaining gaps >= 20%: 0. Back-adjusted prices slightly affect integer share) Tj ET
+BT /F1 7.35 Tf 0.14 g 40.00 709.09 Td (rounding and flat DP fees. Cash dividends not reinvested. Raw/normalized NSE CSVs excluded from public release; import locally via) Tj ET
+BT /F1 7.35 Tf 0.14 g 40.00 699.79 Td (import_nse_data.py.) Tj ET
+BT /F1 7.35 Tf 0.14 g 40.00 690.49 Td (Split: Warm-up 2022-01-03..2022-08-31 | Dev 2022-09-01..2025-06-30 | Final Test 2025-07-01..2026-12-24 \(re-evaluation of the existing) Tj ET
+BT /F1 7.35 Tf 0.14 g 40.00 681.19 Td (holdout period on official NSE data with zero parameter tuning; configured cutoff 2026-12-26\).) Tj ET
+BT /F2 7.90 Tf 0.10 g 40.00 662.89 Td (2. FIVE NORMALIZED FACTORS \([-1, +1], STRICTLY CAUSAL\)) Tj ET
+0.72 G 0.60 w 40 659.09 m 555.28 659.09 l S
+BT /F3 6.65 Tf 0.12 g 44.00 648.59 Td (1. Trend Alignment \(w=0.30\): tanh\(\(0.4*\(EMA20-EMA50\)/EMA50 + 0.4*\(EMA50-EMA100\)/EMA100 + 0.2*\(C-EMA20\)/EMA20\)/0.04\)) Tj ET
+BT /F3 6.65 Tf 0.12 g 44.00 639.59 Td (2. Price Momentum \(w=0.25\): tanh\(\(\(0.4*ROC10 + 0.6*ROC20\) / \(max\(ATR14/C, 1e-4\)*sqrt\(15\)\)\) / 1.5\)) Tj ET
+BT /F3 6.65 Tf 0.12 g 44.00 630.59 Td (3. Volatility Regime \(w=0.15\): 1 - 2 * rolling_pct_rank\(sigma_20, 120\)   [calm positive, stress negative]) Tj ET
+BT /F3 6.65 Tf 0.12 g 44.00 621.59 Td (4. Volume Pressure \(w=0.15\): 10d Chaikin Money Flow = sum\(CLV * Volume, 10\) / sum\(Volume, 10\)) Tj ET
+BT /F3 6.65 Tf 0.12 g 44.00 612.59 Td (5. Custom: Candle-Rejection Imbalance \(w=0.15\): EMA5\(\(lower_wick - upper_wick\) / \(High - Low\)\)) Tj ET
+BT /F1 7.35 Tf 0.14 g 40.00 602.09 Td (Decision Rule: S_t = sum\(w_i * f_{i,t}\). BUY if S_t >= +0.25, SELL if S_t <= -0.15, else STAY OUT. Close-of-day t signals execute at) Tj ET
+BT /F1 7.35 Tf 0.14 g 40.00 592.79 Td (session t+1 open \(look-ahead-free, verified by pytest\). Every decision records all 5 factor scores, contributions, and a text reason.) Tj ET
+BT /F2 7.90 Tf 0.10 g 40.00 574.49 Td (3. RISK MANAGEMENT, TARGETS & NSE DELIVERY COSTS) Tj ET
+0.72 G 0.60 w 40 570.69 m 555.28 570.69 l S
+BT /F1 7.35 Tf 0.14 g 40.00 560.19 Td (Sizing: min\(risk shares at 1.0% equity risk, 25% max exposure shares, available cash shares\). Initial Stop-Loss = entry -) Tj ET
+BT /F1 7.35 Tf 0.14 g 40.00 550.89 Td (max\(2.0*ATR14, 3.0%*entry\) with gap-down fills at Open. Portfolio Drawdown Breaker = 12% peak-to-trough halts new BUY entries. Monthly) Tj ET
+BT /F1 7.35 Tf 0.14 g 40.00 541.59 Td (Target = 2.0%/month. Costs: 0% brokerage, 0.10% STT buy+sell, 0.00297% NSE txn, 0.0001% SEBI, 0.015% buy stamp duty, 18% GST, INR) Tj ET
+BT /F1 7.35 Tf 0.14 g 40.00 532.29 Td (15.93 sell DP charge, 0.05% slippage/side.) Tj ET
+BT /F2 7.90 Tf 0.10 g 40.00 513.99 Td (4. OFFICIAL NSE BACKTEST RESULTS & FACTOR ABLATION \(NO FINAL-TEST TUNING\)) Tj ET
+0.72 G 0.60 w 40 510.19 m 555.28 510.19 l S
+0.95 0.96 0.97 rg 40 497.09 515.28 11.2 re f
+BT /F2 7.15 Tf 0.08 g 43.00 499.69 Td (Metric) Tj ET
+BT /F2 7.15 Tf 0.08 g 218.00 499.69 Td (Dev 5-Factor) Tj ET
+BT /F2 7.15 Tf 0.08 g 303.00 499.69 Td (Dev Buy&Hold) Tj ET
+BT /F2 7.15 Tf 0.08 g 388.00 499.69 Td (Test 5-Factor) Tj ET
+BT /F2 7.15 Tf 0.08 g 473.00 499.69 Td (Test Buy&Hold) Tj ET
+BT /F1 7.15 Tf 0.08 g 43.00 488.99 Td (Actual Sessions) Tj ET
+BT /F1 7.15 Tf 0.08 g 218.00 488.99 Td (2022-09..2025-06) Tj ET
+BT /F1 7.15 Tf 0.08 g 303.00 488.99 Td (2022-09..2025-06) Tj ET
+BT /F1 7.15 Tf 0.08 g 388.00 488.99 Td (2025-07..2026-12) Tj ET
+BT /F1 7.15 Tf 0.08 g 473.00 488.99 Td (2025-07..2026-12) Tj ET
+BT /F1 7.15 Tf 0.08 g 43.00 478.29 Td (Final Equity \(INR\)) Tj ET
+BT /F1 7.15 Tf 0.08 g 218.00 478.29 Td (89,984.54) Tj ET
+BT /F1 7.15 Tf 0.08 g 303.00 478.29 Td (127,100.59) Tj ET
+BT /F1 7.15 Tf 0.08 g 388.00 478.29 Td (92,397.54) Tj ET
+BT /F1 7.15 Tf 0.08 g 473.00 478.29 Td (84,786.25) Tj ET
+BT /F1 7.15 Tf 0.08 g 43.00 467.59 Td (Net Profit \(INR\)) Tj ET
+BT /F1 7.15 Tf 0.08 g 218.00 467.59 Td (-10,015.46) Tj ET
+BT /F1 7.15 Tf 0.08 g 303.00 467.59 Td (+27,100.59) Tj ET
+BT /F1 7.15 Tf 0.08 g 388.00 467.59 Td (-7,602.46) Tj ET
+BT /F1 7.15 Tf 0.08 g 473.00 467.59 Td (-15,213.75) Tj ET
+BT /F1 7.15 Tf 0.08 g 43.00 456.89 Td (Total Return) Tj ET
+BT /F1 7.15 Tf 0.08 g 218.00 456.89 Td (-10.02%) Tj ET
+BT /F1 7.15 Tf 0.08 g 303.00 456.89 Td (+27.10%) Tj ET
+BT /F1 7.15 Tf 0.08 g 388.00 456.89 Td (-7.60%) Tj ET
+BT /F1 7.15 Tf 0.08 g 473.00 456.89 Td (-15.21%) Tj ET
+BT /F1 7.15 Tf 0.08 g 43.00 446.19 Td (Max Drawdown) Tj ET
+BT /F1 7.15 Tf 0.08 g 218.00 446.19 Td (-12.32%) Tj ET
+BT /F1 7.15 Tf 0.08 g 303.00 446.19 Td (-14.90%) Tj ET
+BT /F1 7.15 Tf 0.08 g 388.00 446.19 Td (-7.62%) Tj ET
+BT /F1 7.15 Tf 0.08 g 473.00 446.19 Td (-26.11%) Tj ET
+BT /F1 7.15 Tf 0.08 g 43.00 435.49 Td (Sharpe Ratio \(Rf=6%\)) Tj ET
+BT /F1 7.15 Tf 0.08 g 218.00 435.49 Td (-1.87) Tj ET
+BT /F1 7.15 Tf 0.08 g 303.00 435.49 Td (0.27) Tj ET
+BT /F1 7.15 Tf 0.08 g 388.00 435.49 Td (-1.76) Tj ET
+BT /F1 7.15 Tf 0.08 g 473.00 435.49 Td (-1.13) Tj ET
+BT /F1 7.15 Tf 0.08 g 43.00 424.79 Td (Closed Trades / Win Rate) Tj ET
+BT /F1 7.15 Tf 0.08 g 218.00 424.79 Td (18 / 16.67%) Tj ET
+BT /F1 7.15 Tf 0.08 g 303.00 424.79 Td (5 \(buy once\)) Tj ET
+BT /F1 7.15 Tf 0.08 g 388.00 424.79 Td (15 / 13.33%) Tj ET
+BT /F1 7.15 Tf 0.08 g 473.00 424.79 Td (5 \(buy once\)) Tj ET
+BT /F1 7.15 Tf 0.08 g 43.00 414.09 Td (Stop-Loss Exits \(Gap Open\)) Tj ET
+BT /F1 7.15 Tf 0.08 g 218.00 414.09 Td (12 \(0 gap\)) Tj ET
+BT /F1 7.15 Tf 0.08 g 303.00 414.09 Td (N/A) Tj ET
+BT /F1 7.15 Tf 0.08 g 388.00 414.09 Td (12 \(3 gap\)) Tj ET
+BT /F1 7.15 Tf 0.08 g 473.00 414.09 Td (N/A) Tj ET
+BT /F1 7.15 Tf 0.08 g 43.00 403.39 Td (Monthly Target Hits \(2%/mo\)) Tj ET
+BT /F1 7.15 Tf 0.08 g 218.00 403.39 Td (1 / 34 \(2.9%\)) Tj ET
+BT /F1 7.15 Tf 0.08 g 303.00 403.39 Td (10 / 34) Tj ET
+BT /F1 7.15 Tf 0.08 g 388.00 403.39 Td (1 / 18 \(5.6%\)) Tj ET
+BT /F1 7.15 Tf 0.08 g 473.00 403.39 Td (6 / 18) Tj ET
+BT /F1 7.15 Tf 0.08 g 43.00 392.69 Td (Drawdown Breaker \(12%\)) Tj ET
+BT /F1 7.15 Tf 0.08 g 218.00 392.69 Td (Yes \(2023-10-25\)) Tj ET
+BT /F1 7.15 Tf 0.08 g 303.00 392.69 Td (None) Tj ET
+BT /F1 7.15 Tf 0.08 g 388.00 392.69 Td (No) Tj ET
+BT /F1 7.15 Tf 0.08 g 473.00 392.69 Td (None) Tj ET
+0.85 G 0.40 w 40 382.99 m 555.28 382.99 l S
+BT /F1 7.20 Tf 0.14 g 40.00 376.49 Td (Ablation \(Dev Split Only\): Full -10.02% \(DD -12.32%\) | w/o trend -4.06% \(+5.96 pp\) | w/o volume -7.49% \(+2.53 pp\) | w/o momentum -10.56%) Tj ET
+BT /F1 7.20 Tf 0.14 g 40.00 367.29 Td (\(-0.54 pp\) | w/o rejection -10.70% \(-0.68 pp, DD -13.91%\) | w/o volatility -11.56% \(-1.54 pp\). Final Test vs Buy & Hold: +7.61 pp with) Tj ET
+BT /F1 7.20 Tf 0.14 g 40.00 358.09 Td (3.4x lower drawdown.) Tj ET
+BT /F2 7.90 Tf 0.10 g 40.00 339.89 Td (5. LIMITATIONS & WHAT WAS LEFT OUT) Tj ET
+0.72 G 0.60 w 40 336.09 m 555.28 336.09 l S
+BT /F1 7.30 Tf 0.14 g 40.00 325.59 Td (- No drawdown recovery rule: once the 12% breaker fired on 2023-10-25 \(Dev\), the engine stayed in cash through the rally.) Tj ET
+BT /F1 7.30 Tf 0.14 g 40.00 316.39 Td (- Static 5-stock universe \(survivorship bias\), no sector cap \(HDFCBANK + ICICIBANK both banking\), no trailing stops, no dividend) Tj ET
+BT /F1 7.30 Tf 0.14 g 40.00 307.19 Td (reinvestment.) Tj ET
+BT /F1 7.30 Tf 0.14 g 40.00 297.99 Td (- Deliberately omitted ML/neural nets, live trading, broker APIs, authentication, and paid data feeds for auditability and simplicity.) Tj ET
+BT /F2 7.90 Tf 0.10 g 40.00 279.79 Td (6. HONEST AI USAGE LOG \(ANTIGRAVITY, CHATGPT & HEYCLICKY\)) Tj ET
+0.72 G 0.60 w 40 275.99 m 555.28 275.99 l S
+BT /F1 7.20 Tf 0.14 g 40.00 265.49 Td (- Used for: architecture scaffolding, engine/UI code generation, pytest suite \(14/14 passing\), theme tokens, and documentation.) Tj ET
+BT /F1 7.20 Tf 0.14 g 40.00 256.39 Td (- Issues caught & fixed: \(1\) pip install yfinance stalled -> zero-dep loader; \(2\) automated curl to NSE returned HTTP/2 INTERNAL_ERROR) Tj ET
+BT /F1 7.20 Tf 0.14 g 40.00 247.29 Td (-> stopped without scraping and built offline import_nse_data.py; \(3\) gap detector caught both real 1:1 bonuses \(RELIANCE 2024-10-28,) Tj ET
+BT /F1 7.20 Tf 0.14 g 40.00 238.19 Td (HDFCBANK 2025-08-26\) -> applied verified adjustments; \(4\) fixed score-scale tick alignment, ledger date filter bounds, and missing-data) Tj ET
+BT /F1 7.20 Tf 0.14 g 40.00 229.09 Td (startup guard.) Tj ET
+BT /F1 7.20 Tf 0.14 g 40.00 219.99 Td (- Demo video iteration: Two earlier automated Playwright/FFmpeg recordings \(macOS Daniel system voice 2m40s, edge-tts AndrewNeural) Tj ET
+BT /F1 7.20 Tf 0.14 g 40.00 210.89 Td (5m49s\) were rejected for voice/pacing/flow. HeyClicky was used to produce the successful final Z-7 Research demo presentation.) Tj ET
+BT /F1 7.20 Tf 0.14 g 40.00 201.79 Td (- Rejected: no parameter tuning on Final Test split, no synthetic data substitution, no invented metrics, no AI inference inside) Tj ET
+BT /F1 7.20 Tf 0.14 g 40.00 192.69 Td (decision logic.) Tj ET
+BT /F1 7.20 Tf 0.14 g 40.00 183.59 Td (- Verification: 14/14 pytest tests pass; JS syntax OK; 100% numeric parity vs reports/summary.json; clean GitHub release archive.) Tj ET
+0.80 G 0.50 w 40 30.00 m 555.28 30.00 l S
+BT /F1 6.20 Tf 0.40 g 40.00 19.00 Td (Credits: NSE India \(eq_security\) | TradingView Lightweight Charts v4.2.1 \(Apache 2.0, https://www.tradingview.com/\) | Python, NumPy, Pandas, pytest) Tj ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000273 00000 n 
+0000000343 00000 n 
+0000000418 00000 n 
+0000000486 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+11138
+%%EOF
