@@ -16,9 +16,17 @@ Quantitative trading systems frequently fail live review for two reasons: opaque
 
 ---
 
-## 2. Actual Product Screenshots
+## 2. Live Walkthrough & Product Screenshots
 
-All screenshots below are captured directly from the running Z-7 Research terminal on official NSE daily OHLCV data.
+All animations and screenshots below are captured directly from the running Z-7 Research terminal on official NSE daily OHLCV data.
+
+### Historical Replay Playback (Dark Mode)
+*Session-by-session replay showing candlesticks, EMAs, execution markers, the five-factor score, and live portfolio state updating together with zero look-ahead.*
+
+![Z-7 Research Historical Replay Playback](assets/gifs/replay-play.gif)
+
+### Instrument Switching, Light → Dark Mode & Backtest Tour
+![Z-7 Research Interactive Tour](assets/gifs/terminal-tour.gif)
 
 ### Terminal — Light Mode (Development Split)
 ![Z-7 Research Terminal in Light Mode](assets/screenshots/terminal-light.png)
